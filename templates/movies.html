@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="container">
+  <h2>Movie Recommendation System</h2>
+
+  <form method="POST" action="/movies">
+    <input
+      type="text"
+      name="search"
+      placeholder="Type movie name..."
+      value="{{ search_query }}"
+      required
+    >
+    <button type="submit">Get Recommendations</button>
+  </form>
+
+  {% if results %}
+    <h3>Recommended Movies</h3>
+    <ul>
+      {% for m in results %}
+        <li>{{ m.title }}</li>
+      {% endfor %}
+    </ul>
+  {% elif search_query %}
+    <p>No matching movie found.</p>
+  {% endif %}
+</div>
